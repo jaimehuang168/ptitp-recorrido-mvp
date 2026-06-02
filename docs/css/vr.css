@@ -1,0 +1,228 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #02060b;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.vr-shell {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+}
+
+.vr-panel {
+    position: relative;
+    z-index: 20;
+    padding: 18px;
+    background: rgba(8, 18, 34, 0.94);
+    border-right: 1px solid rgba(255, 215, 0, 0.24);
+    overflow-y: auto;
+    transition: transform 0.25s ease;
+}
+
+.vr-panel.is-collapsed {
+    transform: translateX(calc(-100% + 56px));
+}
+
+.vr-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vr-eyebrow {
+    color: #ffd700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.vr-panel h1 {
+    margin: 6px 0 0;
+    font-size: 1.6rem;
+}
+
+.vr-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    background: rgba(255, 215, 0, 0.08);
+    color: #ffd700;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.vr-current {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(58, 110, 165, 0.12));
+}
+
+.vr-badge {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 215, 0, 0.12);
+    color: #ffd700;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.vr-current h2 {
+    margin: 12px 0 8px;
+    font-size: 1.25rem;
+}
+
+.vr-current p {
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.vr-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.vr-controls button,
+.vr-scene-btn {
+    border: 0;
+    border-radius: 12px;
+    background: #1d365f;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.vr-controls button {
+    padding: 10px 12px;
+    font-weight: 700;
+}
+
+.vr-scene-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vr-scene-btn {
+    text-align: left;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 3px solid #ffd700;
+}
+
+.vr-scene-btn.is-active {
+    background: rgba(255, 215, 0, 0.18);
+}
+
+.vr-scene-name {
+    font-weight: 700;
+}
+
+.vr-scene-meta {
+    margin-top: 4px;
+    color: #9fb3c8;
+    font-size: 0.78rem;
+}
+
+.vr-help {
+    margin-top: 16px;
+    color: #b7c0d1;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.vr-stage {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    background: #000;
+}
+
+.vr-overlay-top,
+.vr-overlay-bottom {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    z-index: 25;
+    pointer-events: none;
+}
+
+.vr-overlay-top {
+    top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.vr-back {
+    pointer-events: auto;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.48);
+    color: #fff;
+    text-decoration: none;
+}
+
+.vr-headline,
+.vr-overlay-bottom {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(8px);
+}
+
+.vr-headline {
+    color: #e5eef9;
+}
+
+.vr-overlay-bottom {
+    bottom: 16px;
+    color: #d5deeb;
+    max-width: fit-content;
+}
+
+a-scene {
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 920px) {
+    .vr-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .vr-panel {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        width: min(320px, calc(100vw - 24px));
+        max-height: calc(100vh - 24px);
+        border-right: 0;
+        border: 1px solid rgba(255, 215, 0, 0.24);
+        border-radius: 20px;
+    }
+}

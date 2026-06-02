@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTITP | Rutas del Recorrido</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #081423;
+            color: #fff;
+        }
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px 48px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            color: #ffd700;
+        }
+        p {
+            color: #c0cad8;
+            line-height: 1.5;
+        }
+        .links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 18px 0 28px;
+        }
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            background: rgba(10, 22, 40, 0.72);
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .warning-box {
+            margin: 0 0 28px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255, 120, 60, 0.08);
+            border: 1px solid rgba(255, 180, 80, 0.22);
+        }
+        .warning-box h2 {
+            margin: 0 0 10px;
+            font-size: 1rem;
+            color: #ffd28a;
+        }
+        .warning-list {
+            display: grid;
+            gap: 8px;
+        }
+        .warning-item {
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #dde6f4;
+            font-size: 0.92rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+        .node-card {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .node-card h3 {
+            margin: 0 0 12px;
+            color: #ffd700;
+            font-size: 1.05rem;
+        }
+        .node-open {
+            display: inline-flex;
+            margin-bottom: 12px;
+            color: #9bd2ff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .neighbor-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .neighbor-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: rgba(255, 215, 0, 0.1);
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid rgba(255, 215, 0, 0.16);
+            font-size: 0.86rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <h1>Rutas del Recorrido</h1>
+        <p>Esta vista muestra el arbol de conexiones disponible. Cada nodo puede abrirse directamente en el visor HTML.</p>
+        <div class="links">
+            <a class="top-link" href="./index.html">Abrir visor principal</a>
+            <a class="top-link" href="./index.html#001">Abrir desde 001</a>
+        </div>
+
+        <section class="warning-box">
+            <h2>Observaciones pendientes</h2>
+            <div class="warning-list" id="warningList"></div>
+        </section>
+
+        <section class="grid" id="nodeGrid"></section>
+    </main>
+
+    <script type="module">
+        import { ROUTE_GRAPH, ROUTE_WARNINGS } from "./js/route-graph.js";
+
+        const warningList = document.getElementById("warningList");
+        const nodeGrid = document.getElementById("nodeGrid");
+
+        ROUTE_WARNINGS.forEach((warning) => {
+            const item = document.createElement("div");
+            item.className = "warning-item";
+            item.textContent = `${warning.nodeId}: ${warning.note}`;
+            warningList.appendChild(item);
+        });
+
+        Object.entries(ROUTE_GRAPH).forEach(([nodeId, neighbors]) => {
+            const card = document.createElement("article");
+            card.className = "node-card";
+
+            const title = document.createElement("h3");
+            title.textContent = `Punto ${nodeId}`;
+
+            const openLink = document.createElement("a");
+            openLink.className = "node-open";
+            openLink.href = `./index.html#${nodeId}`;
+            openLink.textContent = `Abrir punto ${nodeId}`;
+
+            const list = document.createElement("div");
+            list.className = "neighbor-list";
+
+            neighbors.forEach((neighborId) => {
+                const neighborLink = document.createElement("a");
+                neighborLink.className = "neighbor-link";
+                neighborLink.href = `./index.html#${neighborId}`;
+                neighborLink.textContent = neighborId;
+                list.appendChild(neighborLink);
+            });
+
+            card.append(title, openLink, list);
+            nodeGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

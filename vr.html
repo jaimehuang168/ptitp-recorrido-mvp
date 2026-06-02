@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PTITP | Version VR</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+    <link rel="stylesheet" href="./css/vr.css">
+</head>
+<body>
+    <div class="vr-shell">
+        <aside class="vr-panel" id="vrPanel">
+            <div class="vr-panel-header">
+                <div>
+                    <div class="vr-eyebrow">PTITP VR</div>
+                    <h1>Recorrido 360 VR</h1>
+                </div>
+                <button id="toggleVrPanel" class="vr-toggle" type="button" aria-label="Ocultar panel">!</button>
+            </div>
+
+            <div class="vr-current">
+                <div class="vr-badge" id="vrCurrentBadge">360 real</div>
+                <h2 id="vrCurrentTitle">Cargando panorama...</h2>
+                <p id="vrCurrentDescription">Usa el panel o los controles para cambiar de punto.</p>
+            </div>
+
+            <div class="vr-controls">
+                <button id="prevSceneBtn" type="button">Anterior</button>
+                <button id="nextSceneBtn" type="button">Siguiente</button>
+            </div>
+
+            <div class="vr-scene-list" id="vrSceneList"></div>
+
+            <div class="vr-help">
+                <p>`Enter VR` aparece en navegadores/visores compatibles con WebXR.</p>
+                <p>Teclas: `Q / E` o `← / →`</p>
+            </div>
+        </aside>
+
+        <main class="vr-stage">
+            <div class="vr-overlay-top">
+                <a href="./index.html" class="vr-back">Volver</a>
+                <div class="vr-headline">Version VR para panoramas 360</div>
+            </div>
+
+            <a-scene
+                id="vrScene"
+                embedded
+                xr-mode-ui="XRMode: xr"
+                webxr="optionalFeatures: local-floor, bounded-floor; referenceSpaceType: local-floor"
+                renderer="colorManagement: true; physicallyCorrectLights: false"
+                background="color: #000000">
+
+                <a-assets>
+                    <img id="fallbackPano" src="./assets/panoramas/PTITP_360_punto_243_0449_0500-_limpia.jpg" alt="">
+                </a-assets>
+
+                <a-entity
+                    id="rig"
+                    position="0 1.6 0">
+                    <a-camera
+                        id="vrCamera"
+                        look-controls="pointerLockEnabled: false; reverseMouseDrag: false"
+                        wasd-controls-enabled="false">
+                    </a-camera>
+                </a-entity>
+
+                <a-sky id="vrSky" src="#fallbackPano" rotation="0 -90 0"></a-sky>
+            </a-scene>
+
+            <div class="vr-overlay-bottom" id="vrStatus">
+                Arrastra para mirar alrededor. Usa `Enter VR` para probar con visor compatible.
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./js/vr-app.js"></script>
+</body>
+</html>
